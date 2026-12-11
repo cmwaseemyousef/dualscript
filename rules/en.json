@@ -1,0 +1,219 @@
+{
+  "code": "en",
+  "language": "English",
+  "nativeName": "English",
+  "direction": "ltr",
+  "version": "1.0.0",
+  "description": "English TTS phonetic expansion and clean video subtitle formatting rules.",
+  "tts": {
+    "wpm": 150,
+    "pauseMarkers": {
+      "short": ",",
+      "medium": "...",
+      "long": "..."
+    }
+  },
+  "subtitle": {
+    "maxCharsPerLine": 42,
+    "maxLinesPerCue": 2,
+    "minDurationMs": 1200,
+    "maxDurationMs": 7000,
+    "gapMs": 80
+  },
+  "numbers": {
+    "strategy": "en",
+    "zero": "zero",
+    "negative": "minus",
+    "decimal": "point",
+    "percent": "percent",
+    "suffixes": {
+      "k": "thousand",
+      "K": "thousand",
+      "M": "million",
+      "B": "billion",
+      "T": "trillion"
+    },
+    "currencies": {
+      "$": { "singular": "dollar", "plural": "dollars", "centsSingular": "cent", "centsPlural": "cents" },
+      "USD": { "singular": "US dollar", "plural": "US dollars", "centsSingular": "cent", "centsPlural": "cents" },
+      "€": { "singular": "euro", "plural": "euros", "centsSingular": "cent", "centsPlural": "cents" },
+      "£": { "singular": "pound", "plural": "pounds", "centsSingular": "penny", "centsPlural": "pence" },
+      "₹": { "singular": "rupee", "plural": "rupees", "centsSingular": "paisa", "centsPlural": "paise" },
+      "¥": { "singular": "yen", "plural": "yen" }
+    }
+  },
+  "patterns": [
+    {
+      "match": "\\b(\\d{1,2}):(\\d{2})\\s?(AM|PM|am|pm)\\b",
+      "replace": "$1 $2 $3",
+      "description": "Expand clock times like 10:30 AM before number expansion",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\b24/7\\b",
+      "replace": "twenty-four seven",
+      "description": "Common idiom 24/7",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\bv(\\d+(?:\\.\\d+)+)\\b",
+      "replace": "version $1",
+      "flags": "gi",
+      "description": "Software version numbers like v2.1.0",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?km/h\\b",
+      "replace": "$1 kilometers per hour",
+      "flags": "gi",
+      "description": "Speed in km/h",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?mph\\b",
+      "replace": "$1 miles per hour",
+      "flags": "gi",
+      "description": "Speed in mph",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?ms\\b",
+      "replace": "$1 milliseconds",
+      "flags": "g",
+      "description": "Duration in milliseconds",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?fps\\b",
+      "replace": "$1 frames per second",
+      "flags": "gi",
+      "description": "Frame rate in fps",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?GB\\b",
+      "replace": "$1 gigabytes",
+      "flags": "g",
+      "description": "Storage in gigabytes",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?MB\\b",
+      "replace": "$1 megabytes",
+      "flags": "g",
+      "description": "Storage in megabytes",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?KB\\b",
+      "replace": "$1 kilobytes",
+      "flags": "g",
+      "description": "Storage in kilobytes",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)x\\b",
+      "replace": "$1 times",
+      "flags": "gi",
+      "description": "Multipliers like 2x or 10x",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+)\\.([A-Za-z]{2,})\\b",
+      "replace": "$1 at $2 dot $3",
+      "flags": "g",
+      "description": "Email addresses",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\bhttps?://(?:www\\.)?([A-Za-z0-9-]+)\\.([A-Za-z]{2,})(?:/[^\\s.,!?;:]*(?:[.,!?;:][^\\s.,!?;:]+)*)?",
+      "replace": "$1 dot $2",
+      "flags": "gi",
+      "description": "Simplify URLs to spoken domain name for TTS",
+      "stage": "preNumbers"
+    }
+  ],
+  "symbols": {
+    "&": " and ",
+    "+": " plus ",
+    "=": " equals ",
+    "@": " at ",
+    "#": " number ",
+    "~": " approximately ",
+    "→": " to ",
+    "->": " to ",
+    "=>": " becomes ",
+    "×": " times ",
+    "°C": " degrees Celsius",
+    "°F": " degrees Fahrenheit",
+    "°": " degrees",
+    "©": " copyright ",
+    "™": " trademark "
+  },
+  "abbreviations": {
+    "e.g.": "for example",
+    "i.e.": "that is",
+    "etc.": "and so on",
+    "vs.": "versus",
+    "vs": "versus",
+    "Dr.": "Doctor",
+    "Mr.": "Mister",
+    "Ms.": "Miss",
+    "Prof.": "Professor",
+    "approx.": "approximately",
+    "min.": "minutes",
+    "sec.": "seconds",
+    "API": "A P I",
+    "APIs": "A P Is",
+    "CLI": "C L I",
+    "GUI": "G U I",
+    "UI": "U I",
+    "UX": "U X",
+    "TTS": "T T S",
+    "STT": "S T T",
+    "SRT": "S R T",
+    "AI": "A I",
+    "ML": "M L",
+    "LLM": "L L M",
+    "LLMs": "L L Ms",
+    "CPU": "C P U",
+    "GPU": "G P U",
+    "URL": "U R L",
+    "URLs": "U R Ls",
+    "HTTP": "H T T P",
+    "HTTPS": "H T T P S",
+    "JSON": "jay-son",
+    "YAML": "yam-ul",
+    "SQL": "sequel",
+    "HTML": "H T M L",
+    "CSS": "C S S",
+    "NPM": "N P M",
+    "SDK": "S D K",
+    "OS": "O S",
+    "DIY": "D I Y",
+    "FAQ": "F A Q",
+    "CEO": "C E O",
+    "CTO": "C T O",
+    "AM": "A M",
+    "PM": "P M",
+    "am": "A M",
+    "pm": "P M"
+  },
+  "terms": {
+    "Node.js": "Node J S",
+    "Next.js": "Next J S",
+    "Vue.js": "View J S",
+    "GitHub": "Git Hub",
+    "dualscript": "dual script",
+    "macOS": "mac O S",
+    "iOS": "i O S",
+    "Wi-Fi": "why fye",
+    "README": "read me",
+    "async": "a-sync",
+    "sync": "sink",
+    "regex": "rej-ex",
+    "localhost": "local host",
+    "stdout": "standard out",
+    "stdin": "standard in"
+  }
+}

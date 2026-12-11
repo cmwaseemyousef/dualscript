@@ -1,0 +1,6 @@
+node_modules/
+examples/out/
+*.spoken.txt
+*.display.txt
+*.srt
+.DS_Store

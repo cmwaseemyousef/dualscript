@@ -1,0 +1,173 @@
+{
+  "code": "ml",
+  "language": "Malayalam",
+  "nativeName": "മലയാളം",
+  "direction": "ltr",
+  "version": "1.0.0",
+  "description": "Malayalam (with mixed English/tech vocabulary) TTS phonetic expansion and clean subtitle rules.",
+  "tts": {
+    "wpm": 135,
+    "pauseMarkers": {
+      "short": ",",
+      "medium": "...",
+      "long": "..."
+    }
+  },
+  "subtitle": {
+    "maxCharsPerLine": 40,
+    "maxLinesPerCue": 2,
+    "minDurationMs": 1400,
+    "maxDurationMs": 7500,
+    "gapMs": 80
+  },
+  "numbers": {
+    "strategy": "ml",
+    "zero": "പൂജ്യം",
+    "negative": "മൈനസ്",
+    "decimal": "പോയിന്റ്",
+    "percent": "ശതമാനം",
+    "suffixes": {
+      "k": "ആയിരം",
+      "K": "ആയിരം",
+      "M": "മില്യൺ",
+      "B": "ബില്യൺ"
+    },
+    "currencies": {
+      "₹": { "singular": "രൂപ", "plural": "രൂപ", "centsSingular": "പൈസ", "centsPlural": "പൈസ" },
+      "$": { "singular": "ഡോളർ", "plural": "ഡോളർ", "centsSingular": "സെന്റ്", "centsPlural": "സെന്റ്" },
+      "€": { "singular": "യൂറോ", "plural": "യൂറോ", "centsSingular": "സെന്റ്", "centsPlural": "സെന്റ്" },
+      "£": { "singular": "പൗണ്ട്", "plural": "പൗണ്ട്", "centsSingular": "പെൻസ്", "centsPlural": "പെൻസ്" }
+    }
+  },
+  "patterns": [
+    {
+      "match": "\\b24/7\\b",
+      "replace": "ഇരുപത്തിനാല് മണിക്കൂറും",
+      "description": "24/7 idiom in Malayalam",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\bv(\\d+(?:\\.\\d+)+)\\b",
+      "replace": "വേർഷൻ $1",
+      "flags": "gi",
+      "description": "Software version numbers like v2.0",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?km/h\\b",
+      "replace": "$1 കിലോമീറ്റർ പെർ അവർ",
+      "flags": "gi",
+      "description": "Speed in km/h",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?GB\\b",
+      "replace": "$1 ജിഗാബൈറ്റ്",
+      "flags": "g",
+      "description": "Storage in GB",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)\\s?MB\\b",
+      "replace": "$1 മെഗാബൈറ്റ്",
+      "flags": "g",
+      "description": "Storage in MB",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "(\\d+(?:\\.\\d+)?)x\\b",
+      "replace": "$1 മടങ്ങ്",
+      "flags": "gi",
+      "description": "Multipliers like 2x, 10x",
+      "stage": "preNumbers"
+    },
+    {
+      "match": "\\bhttps?://(?:www\\.)?([^\\s/]+)(?:/[^\\s]*)?",
+      "replace": "$1",
+      "flags": "gi",
+      "description": "Simplify URLs to domain name for TTS",
+      "stage": "preNumbers"
+    }
+  ],
+  "symbols": {
+    "&": " ആൻഡ് ",
+    "+": " പ്ലസ് ",
+    "=": " ഈക്വൽസ് ",
+    "@": " അറ്റ് ",
+    "#": " ഹാഷ് ",
+    "→": " മുതൽ ",
+    "->": " മുതൽ ",
+    "°C": " ഡിഗ്രി സെൽഷ്യസ്",
+    "°F": " ഡിഗ്രി ഫാരൻഹീറ്റ്",
+    "°": " ഡിഗ്രി"
+  },
+  "abbreviations": {
+    "AI": "എ ഐ",
+    "ML": "എം എൽ",
+    "CLI": "സി എൽ ഐ",
+    "API": "എ പി ഐ",
+    "UI": "യു ഐ",
+    "UX": "യു എക്സ്",
+    "TTS": "ടി ടി എസ്",
+    "SRT": "എസ് ആർ ടി",
+    "URL": "യു ആർ എൽ",
+    "JSON": "ജേസൺ",
+    "HTML": "എച്ച് ടി എം എൽ",
+    "CSS": "സി എസ് എസ്",
+    "CEO": "സി ഇ ഒ",
+    "vs": "വേഴ്സസ്",
+    "vs.": "വേഴ്സസ്",
+    "Dr.": "ഡോക്ടർ"
+  },
+  "terms": {
+    "Node.js": "നോഡ് ജെ എസ്",
+    "JavaScript": "ജാവാസ്ക്രിപ്റ്റ്",
+    "GitHub": "ഗിറ്റ്ഹബ്",
+    "YouTube": "യൂട്യൂബ്",
+    "dualscript": "ഡ്യുവൽ സ്ക്രിപ്റ്റ്",
+    "Subscribe": "സബ്സ്ക്രൈബ്",
+    "subscribe": "സബ്സ്ക്രൈബ്",
+    "Channel": "ചാനൽ",
+    "channel": "ചാനൽ",
+    "Video": "വീഡിയോ",
+    "video": "വീഡിയോ",
+    "Audio": "ഓഡിയോ",
+    "audio": "ഓഡിയോ",
+    "Subtitles": "സബ്ടൈറ്റിൽസ്",
+    "subtitles": "സബ്ടൈറ്റിൽസ്",
+    "Script": "സ്ക്രിപ്റ്റ്",
+    "script": "സ്ക്രിപ്റ്റ്",
+    "Server": "സെർവർ",
+    "server": "സെർവർ",
+    "Download": "ഡൗൺലോഡ്",
+    "download": "ഡൗൺലോഡ്",
+    "Update": "അപ്ഡേറ്റ്",
+    "update": "അപ്ഡേറ്റ്",
+    "Link": "ലിങ്ക്",
+    "link": "ലിങ്ക്",
+    "Comment": "കമന്റ്",
+    "comment": "കമന്റ്",
+    "Share": "ഷെയർ",
+    "share": "ഷെയർ",
+    "Free": "ഫ്രീ",
+    "free": "ഫ്രീ",
+    "App": "ആപ്പ്",
+    "app": "ആപ്പ്",
+    "Code": "കോഡ്",
+    "code": "കോഡ്",
+    "Tool": "ടൂൾ",
+    "tool": "ടൂൾ",
+    "Open-source": "ഓപ്പൺ സോഴ്സ്",
+    "open-source": "ഓപ്പൺ സോഴ്സ്",
+    "Version": "വേർഷൻ",
+    "version": "വേർഷൻ",
+    "Model": "മോഡൽ",
+    "model": "മോഡൽ",
+    "File": "ഫയൽ",
+    "file": "ഫയൽ",
+    "Cloud": "ക്ലൗഡ്",
+    "cloud": "ക്ലൗഡ്",
+    "Data": "ഡാറ്റ",
+    "data": "ഡാറ്റ"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "dualscript",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js CLI tool that separates a single script into a phonetic TTS-ready spoken script and clean display subtitles/SRT.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "dualscript": "./bin/dualscript.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate-rules": "node ./bin/dualscript.js --validate-rules",
+    "demo": "node ./bin/dualscript.js input.txt --lang en --out ./examples/out"
+  },
+  "keywords": [
+    "cli",
+    "tts",
+    "text-to-speech",
+    "subtitles",
+    "srt",
+    "script",
+    "phonetic",
+    "localization",
+    "zero-dependency"
+  ],
+  "author": "dualscript contributors",
+  "license": "MIT"
+}

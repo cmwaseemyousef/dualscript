@@ -1,0 +1,8 @@
+// Sample dualscript input demonstrating numbers, currencies, symbols,
+// acronyms, pause markers, and explicit {display|spoken} overrides.
+
+Welcome to dualscript v1.0.0! [pause:short] Today we are converting 1 single script into 2 clean outputs: TTS audio & video subtitles.
+
+At 10:30 AM, our Node.js CLI processes 50k words at 100% accuracy — e.g., $19.99, ₹1,500, and 24/7 API uptime at 25°C.
+
+Check out {dualscript|dual script} on GitHub at https://github.com/example/dualscript or reach us at hello@example.com!
