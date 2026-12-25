@@ -1,0 +1,68 @@
+{
+  "code": "es",
+  "language": "Spanish",
+  "nativeName": "Español",
+  "direction": "ltr",
+  "version": "1.0.0",
+  "description": "Spanish narration with mixed technical terms, numbers and clean subtitles.",
+  "tts": {
+    "wpm": 145,
+    "pauseMarkers": { "short": ",", "medium": "...", "long": "..." }
+  },
+  "subtitle": {
+    "maxCharsPerLine": 42,
+    "maxLinesPerCue": 2,
+    "minDurationMs": 1200,
+    "maxDurationMs": 7000,
+    "gapMs": 80
+  },
+  "numbers": {
+    "strategy": "table",
+    "zero": "cero",
+    "negative": "menos",
+    "decimal": "punto",
+    "percent": "por ciento",
+    "suffixes": { "k": "mil", "K": "mil", "M": "millones" },
+    "currencies": {
+      "$": { "singular": "dólar", "plural": "dólares", "centsSingular": "centavo", "centsPlural": "centavos" },
+      "€": { "singular": "euro", "plural": "euros", "centsSingular": "céntimo", "centsPlural": "céntimos" }
+    },
+    "table": {
+      "units": ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"],
+      "teens": ["diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve"],
+      "tens": ["", "", "veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"],
+      "hundred": "ciento",
+      "thousand": "mil",
+      "million": "millones"
+    }
+  },
+  "patterns": [
+    { "match": "\\bv(\\d+(?:\\.\\d+)+)\\b", "replace": "versión $1", "flags": "gi" },
+    { "match": "(\\d),(\\d{1,2})(?!\\d)", "replace": "$1.$2" },
+    { "stage": "preNumbers", "match": "([$€])([0-9]{1,3})([0-9]{3})([0-9]{3})(?![0-9])", "replace": "$1$2,$3,$4" },
+    { "stage": "preNumbers", "match": "([$€])([0-9]{1,3})([0-9]{3})(?![0-9])", "replace": "$1$2,$3" },
+    { "stage": "postNumbers", "match": "\\bveinte dos\\b", "replace": "veintidós" },
+    { "stage": "postNumbers", "match": "\\bveinte tres\\b", "replace": "veintitrés" },
+    { "stage": "postNumbers", "match": "\\bveinte seis\\b", "replace": "veintiséis" },
+    { "stage": "postNumbers", "match": "\\bveinte (uno|cuatro|cinco|siete|ocho|nueve)\\b", "replace": "veinti$1" },
+    { "stage": "postNumbers", "match": "\\b(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa) (uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\\b", "replace": "$1 y $2" },
+    { "stage": "postNumbers", "match": "\\buno ciento(?= (?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|die[a-zé]+|once|doce|trece|catorce|quince|veint[a-zíóé]+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\\b)", "replace": "ciento" },
+    { "stage": "postNumbers", "match": "\\buno ciento\\b", "replace": "cien" },
+    { "stage": "postNumbers", "match": "\\b(dos|tres|cuatro|seis|ocho) ciento\\b", "replace": "$1cientos" },
+    { "stage": "postNumbers", "match": "\\bcinco ciento\\b", "replace": "quinientos" },
+    { "stage": "postNumbers", "match": "\\bsiete ciento\\b", "replace": "setecientos" },
+    { "stage": "postNumbers", "match": "\\bnueve ciento\\b", "replace": "novecientos" },
+    { "stage": "postNumbers", "match": "\\b(y|ciento|[a-z]+cientos) uno (?=mil(?:lones)?\\b)", "replace": "$1 un " },
+    { "stage": "postNumbers", "match": "\\buno mil\\b", "replace": "mil" },
+    { "stage": "postNumbers", "match": "\\buno millones\\b", "replace": "un millón" },
+    { "stage": "postNumbers", "match": "\\b(millón|millones) (euros|dólares)\\b", "replace": "$1 de $2" },
+    { "stage": "postNumbers", "match": "\\bveintiuno (?=euros|dólares|centavos|céntimos|mil(?:lones)?\\b)", "replace": "veintiún " },
+    { "stage": "postNumbers", "match": "\\buno (?=(?:euros?|dólar(?:es)?|centavos?|céntimos?)\\b)", "replace": "un " },
+    { "stage": "postNumbers", "match": "\\b(euros?|dólares|dólar) (un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|die[a-zé]+|once|doce|trece|catorce|quince|veint[a-záéíóú]+|[a-z]+nta(?: y [a-z]+)?) (centavos?|céntimos?)\\b", "replace": "$1 con $2 $3" }
+  ],
+  "symbols": { "&": " y ", "+": " más ", "=": " igual a ", "@": " arroba " },
+  "abbreviations": {
+    "IA": "i a", "AI": "a i", "API": "a pe i", "CLI": "ce ele i", "PDF": "pe de efe", "USB": "u ese be"
+  },
+  "terms": { "GitHub": "Git Hub", "Node.js": "Node jota ese" }
+}
