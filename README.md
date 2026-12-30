@@ -96,9 +96,9 @@ TTS audio & video subtitles.
 
 ---
 
-## Multilingual & Mixed-Language Example (`ml`)
+## Multilingual & Mixed-Language Examples
 
-`dualscript` ships with [`rules/en.json`](./rules/en.json) (English) and [`rules/ml.json`](./rules/ml.json) (Malayalam with mixed English tech terms):
+`dualscript` ships with [`rules/en.json`](./rules/en.json) (English), [`rules/es.json`](./rules/es.json) (Spanish) and [`rules/ml.json`](./rules/ml.json) (Malayalam with mixed English tech terms):
 
 ```bash
 echo "ഇന്ന് നമ്മൾ AI & Node.js ഉപയോഗിച്ച് 100% free ആയി ഒരു CLI tool ഉണ്ടാക്കാം. വില ₹500!" | dualscript - --lang ml --stdout
@@ -113,6 +113,16 @@ echo "ഇന്ന് നമ്മൾ AI & Node.js ഉപയോഗിച്ച�
 ```text
 ഇന്ന് നമ്മൾ AI & Node.js ഉപയോഗിച്ച് 100% free ആയി ഒരു CLI tool ഉണ്ടാക്കാം. വില ₹500!
 ```
+
+**Spanish (`es`)**
+
+```bash
+echo "La API de GitHub v2.0 mejora un 25%." | dualscript - --lang es --stdout
+```
+
+The narration reads “La a pe i de Git Hub versión dos punto cero mejora un veinticinco por ciento.”
+The display and SRT keep the original terms and digits. For gender-specific forms, use an override
+like `{21|veintiuna} páginas`.
 
 ---
 
@@ -207,6 +217,7 @@ dualscript/
 │   └── srt.js             # Balanced line-wrapper and SRT timestamp generator
 ├── rules/
 │   ├── en.json            # English rules
+│   ├── es.json            # Spanish rules
 │   └── ml.json            # Malayalam (+ mixed English) rules
 ├── test/
 │   ├── dualscript.test.js # Unit & CLI integration tests
